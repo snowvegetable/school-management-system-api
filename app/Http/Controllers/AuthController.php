@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\Auth\AuthService;
+use App\Http\Requests\LoginFormRequest;
+use Illuminate\Http\Request;
+
+class AuthController extends Controller
+{
+    public function __construct(
+        private AuthService $authService
+    ) {}
+
+    public function login(LoginFormRequest $request)
+    {
+        $credentials = $request->validated();
+
+        $token = $this->authService->login($credentials['email'], $credentials['password']);
+
+        if (!$token) {
+            return response()->json([
+                'message' => '帳號或密碼錯誤'
+            ], 401);
+        }
+
+
+        return response()->json([
+            'message' => '登入成功',
+        ])->cookie(
+            'access_token',
+            $token,
+            60,
+            '/',
+            null,
+            app()->environment('production'),
+            true,
+            false,
+            'lax'
+        );
+    }
+}
