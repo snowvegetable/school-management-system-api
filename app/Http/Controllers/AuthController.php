@@ -40,6 +40,13 @@ class AuthController extends Controller
         );
     }
 
+    public function logout()
+    {
+        return response()->json([
+            'message' => '登出成功'
+        ])->withCookie('access_token');
+    }
+
     public function user(Request $request)
     {
         $user = $request->attributes->get('auth_user');
