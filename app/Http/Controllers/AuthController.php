@@ -39,4 +39,13 @@ class AuthController extends Controller
             'lax'
         );
     }
+
+    public function user(Request $request)
+    {
+        $user = $request->attributes->get('auth_user');
+
+        return response()->json([
+            'user' => $user,
+        ]);
+    }
 }
