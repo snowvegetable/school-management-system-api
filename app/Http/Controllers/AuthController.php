@@ -16,20 +16,20 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        $token = $this->authService->login($credentials['email'], $credentials['password']);
+        $data = $this->authService->login($credentials['email'], $credentials['password']);
 
-        if (!$token) {
+        if (!$data['token']) {
             return response()->json([
                 'message' => '帳號或密碼錯誤'
             ], 401);
         }
 
-
         return response()->json([
             'message' => '登入成功',
+            'roles' => $data['roles']
         ])->cookie(
             'access_token',
-            $token,
+            $data['token'],
             60,
             '/',
             null,

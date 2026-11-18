@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Roles;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,7 @@ class UserFactory extends Factory
             'mailing_address' => fake()->address(),
             'phone_number' => fake()->phoneNumber(),
             'is_deleted' => false,
+            'roles' => Roles::STUDENT
         ];
     }
 }
