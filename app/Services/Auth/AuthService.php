@@ -30,4 +30,11 @@ class AuthService
             'roles' => $user->roles
         ];
     }
+
+    public function isLogin(string $token): bool
+    {
+        $user = $this->jwtService->authenticate($token);
+
+        return  is_null($user);
+    }
 }

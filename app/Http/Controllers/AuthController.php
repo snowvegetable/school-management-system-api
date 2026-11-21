@@ -55,4 +55,27 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+
+    public function isLogin(Request $request)
+    {
+        $token = $request->cookie('access_token');
+
+        if (!$token) {
+            return response()->json([
+                'message' => '未登入'
+            ], 401);
+        }
+
+        $isLogin = $this->authService->isLogin($token);
+
+        if (!$isLogin) {
+            return response()->json([
+                'message' => '未登入'
+            ], 401);
+        }
+
+        return response()->json([
+            'message' => '已登入'
+        ], 200);
+    }
 }
