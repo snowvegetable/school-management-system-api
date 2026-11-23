@@ -11,6 +11,7 @@ Route::prefix('auth')->group(function () {
 
     Route::middleware('jwt.auth')->group(function () {
         Route::get('user', [AuthController::class, 'user']);
+        Route::get('user/roles', [AuthController::class, 'getUserRoles']);
         Route::post('logout', [AuthController::class, 'logout']);
     });
 });

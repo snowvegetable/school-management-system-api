@@ -15,15 +15,18 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         Role::create([
-            'name' => Roles::ADMIN
+            'name' => Roles::ADMIN,
+            'level' => Roles::ADMIN->level()
         ]);
 
         Role::create([
-            'name' => Roles::TEACHER
+            'name' => Roles::TEACHER,
+            'level' => Roles::TEACHER->level()
         ]);
 
         Role::create([
-            'name' => Roles::STUDENT
+            'name' => Roles::STUDENT,
+            'level' => Roles::STUDENT->level()
         ]);
     }
 }

@@ -32,7 +32,6 @@ class UserFactory extends Factory
             'mailing_address' => fake()->address(),
             'phone_number' => fake()->phoneNumber(),
             'is_deleted' => false,
-            'roles' => Roles::STUDENT
         ];
     }
 }

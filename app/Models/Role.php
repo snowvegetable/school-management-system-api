@@ -12,4 +12,11 @@ class Role extends Model
         'name',
         'is_deleted'
     ];
+
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'is_deleted',
+        'pivot'
+    ];
 }

@@ -25,10 +25,7 @@ class AuthService
 
         $token = $this->jwtService->generate($user);
 
-        return [
-            'token' => $token,
-            'roles' => $user->roles
-        ];
+        return $token;
     }
 
     public function isLogin(string $token): bool

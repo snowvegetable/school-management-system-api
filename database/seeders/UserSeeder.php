@@ -18,21 +18,18 @@ class UserSeeder extends Seeder
             'name' => 'admin',
             'email' => 'admin@gmail.com',
             'phone_number' => "0912345678",
-            'roles' => Roles::ADMIN
         ]);
 
         User::factory()->create([
             'name' => 'teacher',
             'email' => 'teacher@gmail.com',
             'phone_number' => "0912345678",
-            'roles' => Roles::TEACHER
         ]);
 
         User::factory()->create([
             'name' => 'student',
             'email' => 'student@gmail.com',
             'phone_number' => "0912345678",
-            'roles' => Roles::STUDENT
         ]);
     }
 }
