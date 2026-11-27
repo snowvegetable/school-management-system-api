@@ -7,10 +7,11 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'mailing_address', 'phone_number', 'is_deleted', 'roles'])]
+#[Fillable(['name', 'email', 'password', 'mailing_address', 'phone_number', 'is_deleted'])]
 #[Hidden(['password'])]
 class User extends Authenticatable
 {
@@ -32,7 +33,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function roles()
+
+    public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'user_roles', 'user_id', 'role_id', 'id', 'id');
     }

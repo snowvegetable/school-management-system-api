@@ -11,14 +11,20 @@ class TeacherController extends Controller
         private TeacherService $teacherService
     ) {}
 
-    public function getTeacherList()
+    public function getTeacherList(Request $request)
     {
-        $data = $this->teacherService->getTeacherList();
+        $perPage = $request->integer('per_page', 10);
 
+        $data = $this->teacherService->getTeacherList($perPage);
+        
         return response()->json([
             'message' => '取得成功',
-            'data' => [
-                'teacher' => $data
+            'data' => $data->items(),
+            'meta' => [
+                'current_page' => $data->currentPage(),
+                'per_page' => $data->perPage(),
+                'total' => $data->total(),
+                'last_page' => $data->lastPage()
             ]
         ]);
     }

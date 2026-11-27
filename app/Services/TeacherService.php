@@ -14,10 +14,13 @@ class TeacherService
     {
         //
     }
-    
-    public function getTeacherList()
+
+    public function getTeacherList($perPage)
     {
-        $data = User::where('roles',Roles::TEACHER)->get();
+        $data = User::whereRelation('roles', 'name', Roles::TEACHER)
+            ->where('is_deleted', false)
+            ->with('roles')
+            ->paginate($perPage);
 
         return $data;
     }

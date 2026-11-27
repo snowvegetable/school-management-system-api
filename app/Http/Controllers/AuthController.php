@@ -16,7 +16,10 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        $token = $this->authService->login($credentials['email'], $credentials['password']);
+        $data = $this->authService->login($credentials['email'], $credentials['password']);
+
+        $token = $data['token'];
+        $roles = $data['roles'];
 
 
         if (!$token) {
@@ -27,6 +30,7 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => '登入成功',
+            'roles' => $roles
         ])->cookie(
             'access_token',
             $token,
