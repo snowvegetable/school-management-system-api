@@ -28,7 +28,7 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => Hash::make('password'),
             'mailing_address' => fake()->address(),
             'phone_number' => fake()->phoneNumber(),
             'is_deleted' => false,

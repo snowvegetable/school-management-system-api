@@ -15,7 +15,7 @@ class TeacherService
         //
     }
 
-    public function getTeacherList($perPage)
+    public function getTeacherList(int $perPage)
     {
         $data = User::whereRelation('roles', 'name', Roles::TEACHER)
             ->where('is_deleted', false)
