@@ -12,7 +12,7 @@ class AuthService
         private JwtService $jwtService
     ) {}
 
-    public function login(string $email, string $password): ?string
+    public function login(string $email, string $password)
     {
         $user = User::where('email', $email)->first();
 
@@ -25,6 +25,16 @@ class AuthService
 
         $token = $this->jwtService->generate($user);
 
-        return $token;
+        return [
+            'token' => $token,
+            'roles' => $user->roles->first()
+        ];
+    }
+
+    public function isLogin(string $token): bool
+    {
+        $user = $this->jwtService->authenticate($token);
+
+        return  is_null($user);
     }
 }

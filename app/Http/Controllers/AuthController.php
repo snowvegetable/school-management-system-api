@@ -16,7 +16,11 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
-        $token = $this->authService->login($credentials['email'], $credentials['password']);
+        $data = $this->authService->login($credentials['email'], $credentials['password']);
+
+        $token = $data['token'];
+        $roles = $data['roles'];
+
 
         if (!$token) {
             return response()->json([
@@ -24,9 +28,9 @@ class AuthController extends Controller
             ], 401);
         }
 
-
         return response()->json([
             'message' => '登入成功',
+            'roles' => $roles
         ])->cookie(
             'access_token',
             $token,
@@ -54,5 +58,39 @@ class AuthController extends Controller
         return response()->json([
             'user' => $user,
         ]);
+    }
+
+    public function isLogin(Request $request)
+    {
+        $token = $request->cookie('access_token');
+
+        if (!$token) {
+            return response()->json([
+                'message' => '未登入'
+            ], 401);
+        }
+
+        $isLogin = $this->authService->isLogin($token);
+
+        if (!$isLogin) {
+            return response()->json([
+                'message' => '未登入'
+            ], 401);
+        }
+
+        return response()->json([
+            'message' => '已登入'
+        ], 200);
+    }
+
+    public function getUserRoles(Request $request)
+    {
+        $user = $request->attributes->get('auth_user');
+
+        $data = $user->roles->sortBy('level')->values();
+
+        return response()->json([
+            'roles' => $data
+        ], 200);
     }
 }
