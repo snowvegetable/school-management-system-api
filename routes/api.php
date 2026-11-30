@@ -20,7 +20,9 @@ Route::prefix('auth')->group(function () {
 
 Route::prefix('user')->group(function () {
     Route::middleware('jwt.auth')->group(function () {
-        Route::delete('delete/{id}', [UserController::class, 'deleteUser']);
+        Route::get('{id}', [UserController::class, 'getUserData']);
+        Route::put('{id}', [UserController::class, 'editUserData']);
+        Route::delete('{id}', [UserController::class, 'deleteUser']);
     });
 });
 
