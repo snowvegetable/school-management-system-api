@@ -46,4 +46,18 @@ class JwtService
             return null;
         }
     }
+
+    public function getRemainingTime(string $token): ?int
+    {
+        try {
+            $decode = JWT::decode(
+                $token,
+                new Key($this->secret, 'HS256')
+            );
+
+            return $decode->exp - time();
+        } catch (\Throwable $th) {
+            return null;
+        }
+    }
 }
