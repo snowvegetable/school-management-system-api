@@ -41,7 +41,7 @@ class JwtService
                 new Key($this->secret, 'HS256')
             );
 
-            return User::find($decode->sub);
+            return User::with('roles')->find($decode->sub);
         } catch (\Throwable $th) {
             return null;
         }

@@ -9,7 +9,7 @@ class AuthService
 {
 
     public function __construct(
-        private JwtService $jwtService
+        private readonly JwtService $jwtService
     ) {}
 
     public function login(string $email, string $password)
@@ -35,6 +35,6 @@ class AuthService
     {
         $user = $this->jwtService->authenticate($token);
 
-        return  is_null($user);
+        return  !is_null($user);
     }
 }
