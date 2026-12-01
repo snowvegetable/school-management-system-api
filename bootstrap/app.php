@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CookieUpdateMiddleware;
 use App\Http\Middleware\JwtAuthMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,8 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend([
+            CookieUpdateMiddleware::class
+        ]);
+
         $middleware->alias([
-            'jwt.auth' => JwtAuthMiddleware::class
+            'jwt.auth' => JwtAuthMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

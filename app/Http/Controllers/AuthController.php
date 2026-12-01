@@ -66,21 +66,21 @@ class AuthController extends Controller
 
         if (!$token) {
             return response()->json([
-                'message' => '未登入'
-            ], 401);
+                'isLogin' => false
+            ]);
         }
 
         $isLogin = $this->authService->isLogin($token);
 
         if (!$isLogin) {
             return response()->json([
-                'message' => '未登入'
-            ], 401);
+                'isLogin' => false
+            ]);
         }
 
         return response()->json([
-            'message' => '已登入'
-        ], 200);
+            'isLogin' => true
+        ]);
     }
 
     public function getUserRoles(Request $request)
